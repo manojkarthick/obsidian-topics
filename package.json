@@ -1,0 +1,21 @@
+{
+  "name": "obsidian-topics",
+  "version": "0.1.0",
+  "description": "A low-friction, MRU stack view for Obsidian Bases.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "obsidian": "^1.16.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-topics",
+  "name": "Topics",
+  "version": "0.1.0",
+  "minAppVersion": "1.10.0",
+  "description": "A low-friction, MRU stack view for Obsidian Bases.",
+  "author": "Manoj Karthick",
+  "isDesktopOnly": false
+}
