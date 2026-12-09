@@ -68,10 +68,13 @@ afterEach(() => {
 });
 
 describe("TopicsPlugin", () => {
-  it("registers the topics Bases view", () => {
+  it("registers the topics Bases view, settings tab, and commands", async () => {
     const plugin = new TopicsPlugin({} as never);
-    plugin.onload();
+    await plugin.onload();
     expect(plugin.registeredBasesViews[TOPICS_VIEW_TYPE]).toBeDefined();
+    expect(plugin.registeredCommands["create-topic"]).toBeDefined();
+    expect(plugin.registeredCommands["create-topics-base"]).toBeDefined();
+    expect(plugin.settingTabs).toHaveLength(1);
   });
 });
 

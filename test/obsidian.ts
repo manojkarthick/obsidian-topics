@@ -34,6 +34,11 @@ export function setIcon(el: HTMLElement, iconId: string): void {
   el.dataset.icon = iconId;
 }
 
+export function normalizePath(path: string): string {
+  const cleaned = path.replace(/\\/g, "/").replace(/\/+/g, "/").replace(/^\/+|\/+$/g, "");
+  return cleaned || "/";
+}
+
 export function parsePropertyId(propertyId: BasesPropertyId): {
   type: "note" | "formula" | "file";
   name: string;
@@ -147,14 +152,80 @@ export abstract class BasesView {
   abstract onDataUpdated(): void;
 }
 
+export class PluginSettingTab {
+  containerEl: HTMLElement = document.createElement("div");
+  constructor(
+    public app: unknown,
+    public plugin: unknown,
+  ) {}
+  display(): void {}
+}
+
+export class Setting {
+  constructor(public containerEl: HTMLElement) {}
+  setName(_name: string): this {
+    return this;
+  }
+  setDesc(_desc: string): this {
+    return this;
+  }
+  addText(cb: (text: {
+    setPlaceholder: (p: string) => unknown;
+    setValue: (v: string) => unknown;
+    onChange: (fn: (v: string) => void) => unknown;
+  }) => void): this {
+    const text = {
+      setPlaceholder: () => text,
+      setValue: () => text,
+      onChange: () => text,
+    };
+    cb(text);
+    return this;
+  }
+}
+
+export class Modal {
+  contentEl: HTMLElement = document.createElement("div");
+  opened = false;
+  closed = false;
+  constructor(public app: unknown) {}
+  open(): void {
+    this.opened = true;
+    this.onOpen();
+  }
+  close(): void {
+    this.closed = true;
+    this.onClose();
+  }
+  onOpen(): void {}
+  onClose(): void {}
+}
+
 export class Plugin {
   registeredBasesViews: Record<string, unknown> = {};
+  registeredCommands: Record<string, unknown> = {};
+  settingTabs: unknown[] = [];
+  private storedData: unknown = null;
+
   constructor(
     public app: unknown,
     public manifest?: unknown,
   ) {}
-  onload(): void {}
+  onload(): void | Promise<void> {}
   onunload(): void {}
+  async loadData(): Promise<unknown> {
+    return this.storedData;
+  }
+  async saveData(data: unknown): Promise<void> {
+    this.storedData = data;
+  }
+  addCommand(command: { id: string; name: string; callback?: () => void }): unknown {
+    this.registeredCommands[command.id] = command;
+    return command;
+  }
+  addSettingTab(tab: unknown): void {
+    this.settingTabs.push(tab);
+  }
   registerBasesView(id: string, registration: unknown): boolean {
     this.registeredBasesViews[id] = registration;
     return true;
