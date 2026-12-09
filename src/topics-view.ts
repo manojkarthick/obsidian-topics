@@ -22,9 +22,15 @@ export class TopicsView extends BasesView {
 
   private rootEl: HTMLElement;
   private renderSeq = 0;
+  private onCreateTopic?: () => void;
 
-  constructor(controller: QueryController, containerEl: HTMLElement) {
+  constructor(
+    controller: QueryController,
+    containerEl: HTMLElement,
+    onCreateTopic?: () => void,
+  ) {
     super(controller);
+    this.onCreateTopic = onCreateTopic;
     this.rootEl = containerEl.createDiv({ cls: "topics-view" });
   }
 
@@ -37,7 +43,15 @@ export class TopicsView extends BasesView {
 
     if (totalEntries === 0) {
       const emptyEl = this.rootEl.createDiv({ cls: "topics-empty" });
-      emptyEl.setText("No topics here.");
+      emptyEl.createDiv({ text: "No topics here." });
+      if (this.onCreateTopic) {
+        const btn = emptyEl.createEl("button", {
+          cls: "topics-empty-btn",
+          text: "New topic",
+          attr: { type: "button" },
+        });
+        btn.addEventListener("click", () => this.onCreateTopic?.());
+      }
       return;
     }
 

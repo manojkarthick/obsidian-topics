@@ -1,6 +1,6 @@
 {
   "name": "obsidian-topics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A low-friction, MRU stack view for Obsidian Bases.",
   "main": "main.js",
   "scripts": {

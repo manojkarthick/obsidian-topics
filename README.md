@@ -30,11 +30,12 @@ views:
         direction: DESC
 ```
 
-- Tag any note with `#topic` to bring it into the **Active** stack.
+- Run **Topics: Create Topics Base** to scaffold a `.base` file using your configured tag, or create one manually.
+- Run **Topics: Create new topic** (or tag any note with your configured topic tag, `#topic` by default) to add a note to the **Active** stack.
 - Editing a note updates its modified time (`file.mtime`) and bumps it back to the top.
 - Click a card to open the note (`Cmd/Ctrl+Click` or middle-click for a new tab).
 - Hover a card and click **Settle** to move it out of the active stack (with an **Undo** notice), or **Unsettle** from the **Settled** view to return it to the top.
-- Configure **Settled property**, **Snippet lines**, and **Visual aging** from the Bases view options menu.
+- Configure **Topic tag**, **Template file**, and **Topics folder** in **Settings → Topics**, and **Settled property**, **Snippet lines**, and **Visual aging** from the Bases view options menu.
 
 The plugin uses only Obsidian's public API. See [GLOSSARY.md](GLOSSARY.md) for the domain vocabulary.
 
