@@ -56,4 +56,12 @@ make link VAULT_DIR=/path/to/your/vault
 
 ## Release
 
-Update `version` in `manifest.json` and `package.json`, add the version to `versions.json`, then push a tag with the same name (for example `0.1.0`, with no `v` prefix). The workflow runs tests, builds the plugin, attests build provenance, and attaches `main.js`, `manifest.json`, and `styles.css` to a GitHub release.
+Releases are managed with [release-please](https://github.com/googleapis/release-please) using conventional commits:
+
+- `fix:` bumps the patch version.
+- `feat:` bumps the minor version.
+- `feat!:` or a `BREAKING CHANGE:` footer bumps the minor version while below `1.0.0` (and major at or above `1.0.0`).
+
+Pushing to `main` opens or updates a release PR that bumps `package.json`, `manifest.json`, and `CHANGELOG.md`. Merge the release PR to create a bare semver tag (for example `0.1.2`, with no `v` prefix) and GitHub release; the same workflow run then runs tests, builds the plugin, attests build provenance, and attaches `main.js`, `manifest.json`, and `styles.css`.
+
+`versions.json` is not updated by release-please. Add an entry by hand in the PR that raises `minAppVersion`.
